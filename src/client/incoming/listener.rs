@@ -323,7 +323,11 @@ mod test {
             })
         };
 
-        handle.read(outgoing::get_formatted_packet(&incoming_message).as_slice());
+        handle.read(
+            outgoing::get_formatted_packet(&incoming_message)
+                .expect("Should never fail to write to packet Vec<u8>")
+                .as_slice(),
+        );
 
         let server_message = rx.recv().await;
 
@@ -433,7 +437,11 @@ mod test {
             })
         };
 
-        handle.read(outgoing::get_formatted_packet(&incoming_message).as_slice());
+        handle.read(
+            outgoing::get_formatted_packet(&incoming_message)
+                .expect("Should never fail to write to packet Vec<u8>")
+                .as_slice(),
+        );
 
         let result = rx.recv().await;
 
