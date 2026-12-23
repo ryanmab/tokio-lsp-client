@@ -19,7 +19,7 @@ automatic [request cancellation](https://microsoft.github.io/language-server-pro
 
 ```toml
 [dependencies]
-tokio-lsp-client = "0.0.1"
+tokio-lsp-client = "0.0.2"
 ```
 
 ### Example
