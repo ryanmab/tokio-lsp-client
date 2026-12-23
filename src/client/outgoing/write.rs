@@ -116,7 +116,7 @@ where
     In: AsyncWrite + Unpin + Send + Sync,
 {
     input
-        .write_all(get_formatted_packet(message).as_slice())
+        .write_all(get_formatted_packet(message)?.as_slice())
         .await?;
 
     input.flush().await?;
@@ -138,7 +138,7 @@ where
 /// ```
 ///
 /// <https://microsoft.github.io/language-server-protocol/specifications/lsp/3.18/specification/#baseProtocol>
-pub fn get_formatted_packet(message: &Value) -> Vec<u8> {
+pub fn get_formatted_packet(message: &Value) -> Result<Vec<u8>, std::io::Error> {
     let message = message.to_string();
     let content_length_prefix = b"Content-Length: ";
     let separator = b"\r\n\r\n";
@@ -152,12 +152,12 @@ pub fn get_formatted_packet(message: &Value) -> Vec<u8> {
 
     packet.extend_from_slice(content_length_prefix);
 
-    write!(packet, "{}", message.len()).unwrap();
+    write!(packet, "{}", message.len())?;
 
     packet.extend_from_slice(separator);
     packet.extend_from_slice(message.as_bytes());
 
-    packet
+    Ok(packet)
 }
 
 #[cfg(test)]
